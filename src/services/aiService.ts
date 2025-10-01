@@ -14,7 +14,7 @@ export class AIService {
     this.model = model;
   }
 
-  async processComment(comment: string, context?: string): Promise<AIResponse> {
+  async processComment(comment: string, _context?: string): Promise<AIResponse> {
     try {
       // For now, we'll use a simple mock response
       // In production, you would integrate with OpenAI API directly
@@ -99,7 +99,7 @@ export class MockAIService extends AIService {
     super('mock-key', 'mock-model');
   }
 
-  async processComment(comment: string, context?: string): Promise<AIResponse> {
+  async processComment(_comment: string, _context?: string): Promise<AIResponse> {
     // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
 

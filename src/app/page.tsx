@@ -5,8 +5,8 @@ import { motion } from 'framer-motion';
 import Avatar from '@/components/Avatar';
 import CommentReader from '@/components/CommentReader';
 import TokenManager from '@/components/TokenManager';
-import { AIService, MockAIService, AIResponse } from '@/services/aiService';
-import { useSpeechSynthesis } from 'react-speech-kit';
+import { MockAIService, AIResponse } from '@/services/aiService';
+import { useSpeechSynthesis } from '@/hooks/useSpeechSynthesis';
 
 interface Comment {
   id: string;
@@ -94,7 +94,7 @@ export default function Home() {
           'Keep it up!'
         ][Math.floor(Math.random() * 10)],
         timestamp: new Date(),
-        platform: ['youtube', 'twitch', 'custom'][Math.floor(Math.random() * 3)] as any
+        platform: (['youtube', 'twitch', 'custom'] as const)[Math.floor(Math.random() * 3)]
       };
       
       setComments(prev => [...prev, newComment]);
