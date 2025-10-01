@@ -163,6 +163,24 @@ export default function Home() {
     setIsSpeaking(speaking);
   }, [speaking]);
 
+  // Dynamic page title based on AI state
+  useEffect(() => {
+    const baseTitle = "Live Stream AI Avatar";
+    let title = baseTitle;
+    
+    if (isSpeaking) {
+      title = "🤖 AI Speaking - " + baseTitle;
+    } else if (isListening) {
+      title = "👂 AI Listening - " + baseTitle;
+    } else if (isProcessing) {
+      title = "⚡ AI Processing - " + baseTitle;
+    } else if (selectedComment) {
+      title = "💬 Comment Selected - " + baseTitle;
+    }
+    
+    document.title = title;
+  }, [isSpeaking, isListening, isProcessing, selectedComment]);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
       {/* Animated Background Elements */}
